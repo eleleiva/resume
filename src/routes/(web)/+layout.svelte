@@ -1,8 +1,11 @@
 <script lang="ts">
 	import '../../app.css';
+	import type { Snippet } from 'svelte';
 	import { inject } from '@vercel/analytics';
 	import { asset } from '$app/paths';
 	import { dev } from '$app/env';
+
+	let { children }: { children: Snippet } = $props();
 
 	inject({ mode: dev ? 'development' : 'production' });
 </script>
@@ -30,4 +33,4 @@
 	/>
 </svelte:head>
 
-<slot />
+{@render children()}

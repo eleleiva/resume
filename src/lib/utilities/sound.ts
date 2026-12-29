@@ -14,6 +14,9 @@ export {
 	type CRTSoundProfile
 } from './sound-presets';
 
+export const enableCRTAudio = () => Tone.start();
+export const resumeCRTAudio = () => Tone.start().catch(() => {});
+
 type DisposableNode = {
 	dispose: () => void;
 };

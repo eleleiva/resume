@@ -1,17 +1,27 @@
 <script lang="ts">
 	import Label from './Label.svelte';
 
-	export let name: string;
-	export let placeholder: string;
-	export let type: 'email' | 'text' = 'text';
-	export let label: string;
-	export let required: boolean = false;
-	export let error: boolean = false;
-	export let value: string = '';
+	let {
+		name,
+		placeholder,
+		type = 'text',
+		label,
+		required = false,
+		error = false,
+		value = ''
+	}: {
+		name: string;
+		placeholder: string;
+		type?: 'email' | 'text';
+		label: string;
+		required?: boolean;
+		error?: boolean;
+		value?: string;
+	} = $props();
 </script>
 
 <Label {label} {required} {name}>
-	<input class:error {name} {type} {placeholder} {value} {required} />
+	<input class={{ error }} {name} {type} {placeholder} {value} {required} />
 </Label>
 
 <style>

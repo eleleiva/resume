@@ -19,13 +19,7 @@
 		transition: color 220ms steps(3, end);
 		text-decoration: none;
 
-		font-family:
-			'Inter',
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			sans-serif;
+		font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		font-size: 1.5rem;
 		font-style: normal;
 		font-weight: 500;

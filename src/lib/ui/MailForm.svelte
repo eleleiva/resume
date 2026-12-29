@@ -14,7 +14,7 @@
 	} = $props();
 </script>
 
-<form bind:this={formRef} method="post" use:enhance>
+<form bind:this={formRef} method="post" {@attach enhance()}>
 	<div class="company" aria-hidden="true">
 		<label for="company">Company</label>
 		<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" value="" />

@@ -73,9 +73,7 @@
 
 	<section aria-labelledby="contact-heading">
 		<h2 id="contact-heading">Drop me a line</h2>
-		<p>
-			Or hit me up at <a href="mailto:lucaleiva248@gmail.com">lucaleiva248@gmail.com</a>.
-		</p>
+		<p>Or hit me up at <a href="mailto:lucaleiva248@gmail.com">lucaleiva248@gmail.com</a>.</p>
 		<form method="post">
 			<p hidden>
 				<label for="company">Company</label>
@@ -108,9 +106,9 @@
 			</p>
 			<p>
 				<label for="message">Message</label><br />
-				<textarea id="message" name="message" required minlength="10" maxlength="5000" rows="8"
-					>{form?.values?.message ?? ''}</textarea
-				>
+				<textarea id="message" name="message" required minlength="10" maxlength="5000" rows="8">{
+					form?.values?.message ?? ''
+				}</textarea>
 			</p>
 			<button type="submit">Send</button>
 			{#if form?.success}
