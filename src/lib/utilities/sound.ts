@@ -7,13 +7,6 @@ import {
 	type CRTSoundProfile
 } from './sound-presets';
 
-export {
-	CRT_SOUND_PROFILE_LABELS,
-	CRT_SOUND_PROFILE_ORDER,
-	type CRTPulseVariant,
-	type CRTSoundProfile
-} from './sound-presets';
-
 export const enableCRTAudio = () => Tone.start();
 export const resumeCRTAudio = () => Tone.start().catch(() => {});
 
@@ -33,21 +26,21 @@ type AmbientInstance = {
 let ambientInstance: AmbientInstance | null = null;
 let ambientProfile: CRTSoundProfile | null = null;
 
-const disposeNodes = (nodes: DisposableNode[]) => {
+const disposeNodes = (...nodes: DisposableNode[]) => {
 	for (const node of nodes) {
 		node.dispose();
 	}
 };
 
-const stopNodes = (nodes: StoppableNode[]) => {
+const stopNodes = (...nodes: StoppableNode[]) => {
 	for (const node of nodes) {
 		node.stop();
 	}
 };
 
-const disposeAfter = (delay: number, nodes: DisposableNode[]) => {
+const disposeAfter = (delay: number, ...nodes: DisposableNode[]) => {
 	window.setTimeout(() => {
-		disposeNodes(nodes);
+		disposeNodes(...nodes);
 	}, delay);
 };
 
@@ -105,10 +98,10 @@ const createScannerAmbient = (): AmbientInstance => {
 
 	return {
 		stop: () => {
-			stopNodes([rumble, grind, scanline, grindDrift, rumbleWobble, artifactFlicker]);
+			stopNodes(rumble, grind, scanline, grindDrift, rumbleWobble, artifactFlicker);
 		},
 		dispose: () => {
-			disposeNodes([
+			disposeNodes(
 				rumble,
 				rumbleFilter,
 				rumbleDrive,
@@ -125,7 +118,7 @@ const createScannerAmbient = (): AmbientInstance => {
 				grindDrift,
 				rumbleWobble,
 				artifactFlicker
-			]);
+			);
 		}
 	};
 };
@@ -180,10 +173,10 @@ const createTerminalAmbient = (): AmbientInstance => {
 
 	return {
 		stop: () => {
-			stopNodes([floor, hiss, grain, hissMotion, pressure, turbulence, hissSurge]);
+			stopNodes(floor, hiss, grain, hissMotion, pressure, turbulence, hissSurge);
 		},
 		dispose: () => {
-			disposeNodes([
+			disposeNodes(
 				floor,
 				floorFilter,
 				floorGain,
@@ -198,7 +191,7 @@ const createTerminalAmbient = (): AmbientInstance => {
 				pressure,
 				turbulence,
 				hissSurge
-			]);
+			);
 		}
 	};
 };
@@ -265,10 +258,10 @@ const createMonitorAmbient = (): AmbientInstance => {
 
 	return {
 		stop: () => {
-			stopNodes([hum, bloom, air, sparkle, chorus, bloomDrift, warmth, airFlutter]);
+			stopNodes(hum, bloom, air, sparkle, chorus, bloomDrift, warmth, airFlutter);
 		},
 		dispose: () => {
-			disposeNodes([
+			disposeNodes(
 				hum,
 				humFilter,
 				humGain,
@@ -286,7 +279,7 @@ const createMonitorAmbient = (): AmbientInstance => {
 				bloomDrift,
 				warmth,
 				airFlutter
-			]);
+			);
 		}
 	};
 };
@@ -296,18 +289,12 @@ export const startCRTAmbience = (profile: CRTSoundProfile) => {
 
 	stopCRTAmbience();
 
-	switch (profile) {
-		case 'terminal':
-			ambientInstance = createTerminalAmbient();
-			break;
-
-		case 'monitor':
-			ambientInstance = createMonitorAmbient();
-			break;
-
-		default:
-			ambientInstance = createScannerAmbient();
-	}
+	ambientInstance =
+		profile === 'terminal'
+			? createTerminalAmbient()
+			: profile === 'monitor'
+				? createMonitorAmbient()
+				: createScannerAmbient();
 
 	ambientProfile = profile;
 };
@@ -389,7 +376,7 @@ const triggerScannerPulse = (variant: CRTPulseVariant, now: number) => {
 		washFilter.frequency.exponentialRampToValueAtTime(280, now + 0.26);
 		washEnvelope.triggerAttackRelease(0.1, now, 0.34);
 
-		disposeAfter(preset.disposeAfter, [wobble]);
+		disposeAfter(preset.disposeAfter, wobble);
 	} else {
 		thump.triggerAttackRelease('B0', 0.18, now, 0.92);
 		coil.frequency.setValueAtTime(150, now);
@@ -402,7 +389,8 @@ const triggerScannerPulse = (variant: CRTPulseVariant, now: number) => {
 		washEnvelope.triggerAttackRelease(0.09, now, 0.42);
 	}
 
-	disposeAfter(preset.disposeAfter, [
+	disposeAfter(
+		preset.disposeAfter,
 		thump,
 		coil,
 		coilFilter,
@@ -414,7 +402,7 @@ const triggerScannerPulse = (variant: CRTPulseVariant, now: number) => {
 		drive,
 		output,
 		pulseGain
-	]);
+	);
 };
 
 const triggerTerminalPulse = (variant: CRTPulseVariant, now: number) => {
@@ -503,7 +491,7 @@ const triggerTerminalPulse = (variant: CRTPulseVariant, now: number) => {
 		coilFilter.frequency.exponentialRampToValueAtTime(140, now + 0.4);
 		coilEnvelope.triggerAttackRelease(0.4, now, 0.74);
 
-		disposeAfter(preset.disposeAfter, [wobble]);
+		disposeAfter(preset.disposeAfter, wobble);
 	} else {
 		weightFilter.frequency.setValueAtTime(340, now);
 		weightFilter.frequency.exponentialRampToValueAtTime(130, now + 0.24);
@@ -520,7 +508,8 @@ const triggerTerminalPulse = (variant: CRTPulseVariant, now: number) => {
 		coilEnvelope.triggerAttackRelease(0.34, now, 0.78);
 	}
 
-	disposeAfter(preset.disposeAfter, [
+	disposeAfter(
+		preset.disposeAfter,
 		weight,
 		weightFilter,
 		weightEnvelope,
@@ -533,7 +522,7 @@ const triggerTerminalPulse = (variant: CRTPulseVariant, now: number) => {
 		output,
 		pulseGain,
 		delay
-	]);
+	);
 };
 
 const triggerMonitorPulse = (variant: CRTPulseVariant, now: number) => {
@@ -606,7 +595,7 @@ const triggerMonitorPulse = (variant: CRTPulseVariant, now: number) => {
 		airFilter.frequency.exponentialRampToValueAtTime(320, now + 0.24);
 		airEnvelope.triggerAttackRelease(0.1, now, 0.16);
 
-		disposeAfter(preset.disposeAfter, [wobble]);
+		disposeAfter(preset.disposeAfter, wobble);
 	} else {
 		thump.triggerAttackRelease('B0', 0.16, now, 0.76);
 		bloom.frequency.setValueAtTime(138, now);
@@ -619,7 +608,8 @@ const triggerMonitorPulse = (variant: CRTPulseVariant, now: number) => {
 		airEnvelope.triggerAttackRelease(0.09, now, 0.18);
 	}
 
-	disposeAfter(preset.disposeAfter, [
+	disposeAfter(
+		preset.disposeAfter,
 		thump,
 		bloom,
 		bloomFilter,
@@ -630,7 +620,7 @@ const triggerMonitorPulse = (variant: CRTPulseVariant, now: number) => {
 		output,
 		pulseGain,
 		chorus
-	]);
+	);
 };
 
 export const triggerCRTPulseSound = (
@@ -639,16 +629,8 @@ export const triggerCRTPulseSound = (
 ) => {
 	const now = Tone.now();
 
-	switch (profile) {
-		case 'terminal':
-			triggerTerminalPulse(variant, now);
-			return;
+	if (profile === 'terminal') return triggerTerminalPulse(variant, now);
+	if (profile === 'monitor') return triggerMonitorPulse(variant, now);
 
-		case 'monitor':
-			triggerMonitorPulse(variant, now);
-			return;
-
-		default:
-			triggerScannerPulse(variant, now);
-	}
+	triggerScannerPulse(variant, now);
 };

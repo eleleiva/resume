@@ -17,26 +17,17 @@
 	} = $props();
 	let closingTag = $state<HTMLElement>();
 
-	onMount(() => {
-		const targets = [formRef, closingTag].filter(
-			(target): target is HTMLElement => target !== undefined
-		);
-
-		return observeReveals(targets, {
+	onMount(() =>
+		observeReveals([formRef, closingTag], {
 			threshold: 0.22,
-			rootMargin: '0px 0px -6% 0px',
-			onReveal: (target) => {
-				if (target !== formRef) return;
-
-				target.closest('.call-to-action-container')?.setAttribute('data-visible', 'true');
-			}
-		});
-	});
+			rootMargin: '0px 0px -6% 0px'
+		})
+	);
 </script>
 
 <footer>
 	<section class="form-container">
-		<div class="call-to-action-container">
+		<div class="call-to-action-container" data-reveal-group>
 			<span class="cta-icon"><Icon name="cupOfTea" /></span>
 			<h3>Drop me a line</h3>
 			<h4>
@@ -152,25 +143,5 @@
 			filter: brightness(1) contrast(1);
 			transform: translateY(0);
 		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		:global(.closing-tag-container[data-visible='true']) .closing-tag-computer,
-		:global(.call-to-action-container[data-visible='true']) .cta-icon,
-		.closing-tag-container :global(.back-to-top-icon) {
-			animation: none;
-			transition: none;
-		}
-	}
-
-	:global(html[data-animations='off'])
-		:global(.closing-tag-container[data-visible='true'])
-		.closing-tag-computer,
-	:global(html[data-animations='off'])
-		:global(.call-to-action-container[data-visible='true'])
-		.cta-icon,
-	:global(html[data-animations='off']) .closing-tag-container :global(.back-to-top-icon) {
-		animation: none;
-		transition: none;
 	}
 </style>

@@ -40,7 +40,7 @@ export const contactAction = async ({ request }: { request: Request }) => {
 	const result = contactSchema.safeParse(formData);
 
 	if (!result.success) {
-		return fail(400, { errors: z.treeifyError(result.error), values });
+		return fail(400, { errors: z.flattenError(result.error).fieldErrors, values });
 	}
 
 	const { subject, from, message } = result.data;
@@ -53,10 +53,7 @@ export const contactAction = async ({ request }: { request: Request }) => {
 			text: `From: ${from}\n\n${message}`
 		});
 
-		if (error) {
-			console.error('Could not send contact form email', error);
-			return fail(500, { message: 'Could not send email', values });
-		}
+		if (error) throw error;
 
 		return { success: true };
 	} catch (error) {

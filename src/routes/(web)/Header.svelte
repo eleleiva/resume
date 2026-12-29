@@ -162,7 +162,6 @@
 		.hero-greeting,
 		.hero-title,
 		.hero-subtitle,
-		.jumbotron h2,
 		:global(.hero-greeting-icon),
 		.hero-cursor {
 			animation: none;
@@ -175,16 +174,11 @@
 			opacity: 1;
 			transform: none;
 		}
-
-		.hero-cursor {
-			transform: translateY(0.08em) scaleY(1.48);
-		}
 	}
 
 	:global(html[data-animations='off']) .hero-greeting,
 	:global(html[data-animations='off']) .hero-title,
 	:global(html[data-animations='off']) .hero-subtitle,
-	:global(html[data-animations='off']) .jumbotron h2,
 	:global(html[data-animations='off']) :global(.hero-greeting-icon),
 	:global(html[data-animations='off']) .hero-cursor {
 		animation: none;
@@ -196,9 +190,5 @@
 	:global(html[data-animations='off']) :global(.hero-greeting-icon) {
 		opacity: 1;
 		transform: none;
-	}
-
-	:global(html[data-animations='off']) .hero-cursor {
-		transform: translateY(0.08em) scaleY(1.48);
 	}
 </style>

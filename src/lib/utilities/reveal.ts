@@ -1,12 +1,11 @@
 type RevealOptions = {
 	threshold?: number;
 	rootMargin?: string;
-	onReveal?: (element: Element) => void;
 };
 
 export const observeReveals = (
-	targets: Iterable<Element>,
-	{ threshold = 0.18, rootMargin = '0px', onReveal }: RevealOptions = {}
+	targets: Iterable<Element | undefined>,
+	{ threshold = 0.18, rootMargin = '0px' }: RevealOptions = {}
 ) => {
 	const observer = new IntersectionObserver(
 		(entries) => {
@@ -14,7 +13,7 @@ export const observeReveals = (
 				if (!entry.isIntersecting) continue;
 
 				entry.target.setAttribute('data-visible', 'true');
-				onReveal?.(entry.target);
+				entry.target.closest('[data-reveal-group]')?.setAttribute('data-visible', 'true');
 				observer.unobserve(entry.target);
 			}
 		},
@@ -22,6 +21,9 @@ export const observeReveals = (
 	);
 
 	for (const target of targets) {
+		if (!target) continue;
+
+		if (target.hasAttribute('data-reveal')) target.setAttribute('data-reveal-init', 'true');
 		observer.observe(target);
 	}
 
