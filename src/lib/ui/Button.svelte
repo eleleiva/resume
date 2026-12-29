@@ -1,9 +1,18 @@
 <script lang="ts">
-	export let type: 'submit' | 'reset' | 'button' = 'button';
-	export let onClick: () => void = () => {};
+	import type { Snippet } from 'svelte';
+
+	let {
+		type = 'button',
+		onClick = () => {},
+		children
+	}: {
+		type?: 'submit' | 'reset' | 'button';
+		onClick?: () => void;
+		children: Snippet;
+	} = $props();
 </script>
 
-<button {type} on:click={onClick}><slot /></button>
+<button {type} onclick={onClick}>{@render children()}</button>
 
 <style>
 	button {

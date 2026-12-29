@@ -40,9 +40,8 @@
 			<span class="cta-icon"><Icon name="cupOfTea" /></span>
 			<h3>Drop me a line</h3>
 			<h4>
-				or hit me up at <a class="email-link" href="mailto:lucaleiva248@gmail.com"
-					>lucaleiva248@gmail.com</a
-				>
+				or hit me up at
+				<a class="email-link" href="mailto:lucaleiva248@gmail.com">lucaleiva248@gmail.com</a>
 			</h4>
 			<MailForm bind:formRef {form} />
 		</div>
@@ -56,9 +55,9 @@
 			alt="Pixelated computer with a smiley face on the screen"
 		/>
 		<p>If you&apos;ve scrolled this far, thank you :)</p>
-		<Button onClick={handleBackToTop}
-			>Back to top<Icon class="back-to-top-icon" name="arrowUp" /></Button
-		>
+		<Button onClick={handleBackToTop}>
+			Back to top<Icon class="back-to-top-icon" name="arrowUp" />
+		</Button>
 	</section>
 </footer>
 

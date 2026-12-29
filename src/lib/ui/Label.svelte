@@ -1,7 +1,12 @@
 <script lang="ts">
-	export let name: string;
-	export let label: string;
-	export let required: boolean = false;
+	import type { Snippet } from 'svelte';
+
+	let {
+		name,
+		label,
+		required = false,
+		children
+	}: { name: string; label: string; required?: boolean; children: Snippet } = $props();
 </script>
 
 <label for={name}>
@@ -11,7 +16,7 @@
 			<sup class="required">*</sup>
 		{/if}
 	</span>
-	<slot />
+	{@render children()}
 </label>
 
 <style>

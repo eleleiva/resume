@@ -2,7 +2,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 
-	export let handleGetInTouchButton: () => void;
+	let { handleGetInTouchButton }: { handleGetInTouchButton: () => void } = $props();
 </script>
 
 <header>
@@ -13,10 +13,9 @@
 	<section class="jumbotron">
 		<p class="hero-greeting">Hello there<Icon class="hero-greeting-icon" name="cat" /></p>
 		<h1 class="hero-title">
-			My name is Luca,<br /> I&apos;m a Full-Stack web <br /> developer<span
-				class="hero-cursor"
-				aria-hidden="true"
-			></span>
+			My name is Luca,<br />
+			I&apos;m a Full-Stack web <br />
+			developer<span class="hero-cursor" aria-hidden="true"></span>
 		</h1>
 		<h2 class="hero-subtitle">Inquisitive, tech-savvy but above all, pragmatic</h2>
 	</section>

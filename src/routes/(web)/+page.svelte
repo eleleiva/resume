@@ -4,17 +4,38 @@
 	import Header from './Header.svelte';
 	import Main from './Main.svelte';
 	import type { PageProps } from './$types';
-	import * as Tone from 'tone';
-
 	import {
 		CRT_SOUND_PROFILE_LABELS,
 		CRT_SOUND_PROFILE_ORDER,
-		startCRTAmbience,
-		stopCRTAmbience,
-		triggerCRTPulseSound,
 		type CRTPulseVariant,
 		type CRTSoundProfile
-	} from '#lib/utilities/sound.ts';
+	} from '#lib/utilities/sound-presets.ts';
+
+	type SoundModule = typeof import('#lib/utilities/sound.ts');
+
+	let sound: SoundModule | null = null;
+	let loading: Promise<void> | null = null;
+	let soundToggle = 0;
+
+	const enableAudio = (): Promise<void> => {
+		if (loading) return loading;
+
+		loading = (async () => {
+			if (sound) return;
+
+			// Static fallback: browsers cache a failed dynamic import by URL.
+			const module = await import('#lib/utilities/sound.ts').catch(
+				// @ts-expect-error Vite resolves the query-suffixed module at build time
+				() => import('#lib/utilities/sound.ts?retry=1')
+			);
+			await module.enableCRTAudio();
+			sound = module;
+		})().finally(() => {
+			loading = null;
+		});
+
+		return loading;
+	};
 
 	const ANIMATIONS_STORAGE_KEY = 'resume:animations-disabled';
 
@@ -105,7 +126,7 @@
 		crtPulseActive = true;
 
 		if (soundEnabled) {
-			triggerCRTPulseSound(crtPulseVariant, soundProfile);
+			sound?.triggerCRTPulseSound(crtPulseVariant, soundProfile);
 		}
 
 		window.clearTimeout(pulseTimeout);
@@ -141,32 +162,43 @@
 
 	$effect(() => {
 		if (!hasMounted || !soundEnabled) {
-			stopCRTAmbience();
+			sound?.stopCRTAmbience();
 			return;
 		}
 
-		startCRTAmbience(soundProfile);
+		sound?.startCRTAmbience(soundProfile);
 
 		return () => {
-			stopCRTAmbience();
+			sound?.stopCRTAmbience();
 		};
 	});
 
 	const handleSoundToggle = async () => {
-		await Tone.start();
+		const toggle = ++soundToggle;
 
-		soundEnabled = !soundEnabled;
+		if (soundEnabled) {
+			soundEnabled = false;
+			return;
+		}
+
+		try {
+			await enableAudio();
+		} catch {
+			return;
+		}
+
+		if (toggle === soundToggle && hasMounted) soundEnabled = true;
 	};
 
-	const handleSoundProfileToggle = async () => {
+	const handleSoundProfileToggle = () => {
 		const nextSoundProfile = getNextSoundProfile(soundProfile);
 
 		soundProfile = nextSoundProfile;
 
 		if (!soundEnabled) return;
 
-		await Tone.start();
-		triggerCRTPulseSound('single', nextSoundProfile);
+		sound?.resumeCRTAudio();
+		sound?.triggerCRTPulseSound('single', nextSoundProfile);
 	};
 
 	onMount(() => {
@@ -186,7 +218,7 @@
 			delete document.documentElement.dataset.animations;
 			window.clearTimeout(contentReadyTimeout);
 			clearPulseTimers();
-			stopCRTAmbience();
+			sound?.stopCRTAmbience();
 		};
 	});
 </script>
@@ -209,11 +241,15 @@
 	</div>
 
 	<div
-		class="crt-effects"
-		class:crt-ready={crtReady}
-		class:crt-pulse-active={crtPulseActive}
-		class:crt-pulse-double={crtPulseVariant === 'double'}
-		class:crt-pulse-wobble={crtPulseVariant === 'wobble'}
+		class={[
+			'crt-effects',
+			{
+				'crt-ready': crtReady,
+				'crt-pulse-active': crtPulseActive,
+				'crt-pulse-double': crtPulseVariant === 'double',
+				'crt-pulse-wobble': crtPulseVariant === 'wobble'
+			}
+		]}
 		aria-hidden="true"
 	>
 		<div class="crt-sweep"></div>
@@ -222,12 +258,13 @@
 	<div class="crt-bezel" aria-hidden="true"></div>
 </div>
 
-<div class="crt-readout" class:content-ready={contentReady}>
+<div class={['crt-readout', { 'content-ready': contentReady }]}>
 	<button
 		type="button"
-		class="readout-toggle-button"
-		class:readout-toggle-enabled={soundEnabled}
-		class:readout-toggle-disabled={!soundEnabled}
+		class={[
+			'readout-toggle-button',
+			soundEnabled ? 'readout-toggle-enabled' : 'readout-toggle-disabled'
+		]}
 		aria-pressed={soundEnabled}
 		onclick={handleSoundToggle}
 	>
@@ -236,9 +273,10 @@
 	</button>
 	<button
 		type="button"
-		class="readout-toggle-button"
-		class:readout-toggle-enabled={soundEnabled}
-		class:readout-toggle-disabled={!soundEnabled}
+		class={[
+			'readout-toggle-button',
+			soundEnabled ? 'readout-toggle-enabled' : 'readout-toggle-disabled'
+		]}
 		onclick={handleSoundProfileToggle}
 	>
 		<span class="readout-led"></span>
@@ -246,9 +284,10 @@
 	</button>
 	<button
 		type="button"
-		class="readout-toggle-button"
-		class:readout-toggle-enabled={!animationsDisabled}
-		class:readout-toggle-disabled={animationsDisabled}
+		class={[
+			'readout-toggle-button',
+			animationsDisabled ? 'readout-toggle-disabled' : 'readout-toggle-enabled'
+		]}
 		aria-pressed={!animationsDisabled}
 		onclick={handleAnimationsToggle}
 	>
@@ -263,7 +302,7 @@
 		>
 			<span class="readout-led"></span>
 			Input: web
-			<span class="visually-hidden"> — switch to the raw HTML version</span>
+			<span class="visually-hidden">— switch to the raw HTML version</span>
 		</button>
 	</form>
 	<a
@@ -273,7 +312,7 @@
 		rel="external noopener noreferrer"
 	>
 		Montevideo UTC-3
-		<span class="visually-hidden"> — open map in a new tab</span>
+		<span class="visually-hidden">— open map in a new tab</span>
 	</a>
 </div>
 

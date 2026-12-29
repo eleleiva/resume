@@ -1,16 +1,25 @@
 <script lang="ts">
 	import Label from './Label.svelte';
 
-	export let name: string;
-	export let label: string;
-	export let placeholder: string;
-	export let value: string = '';
-	export let required: boolean = false;
-	export let error: boolean = false;
+	let {
+		name,
+		label,
+		placeholder,
+		value = '',
+		required = false,
+		error = false
+	}: {
+		name: string;
+		label: string;
+		placeholder: string;
+		value?: string;
+		required?: boolean;
+		error?: boolean;
+	} = $props();
 </script>
 
 <Label {label} {required} {name}>
-	<textarea class:error {name} {placeholder} {required}>{value}</textarea>
+	<textarea class={{ error }} {name} {placeholder} {required}>{value}</textarea>
 </Label>
 
 <style>
