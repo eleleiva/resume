@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
+	import About from '#lib/ui/About.svelte';
 	import { projects } from '#lib/utilities/constants.ts';
 
 	let { form }: PageProps = $props();
@@ -22,23 +23,7 @@
 		<h2 id="about-heading">About</h2>
 		<img src="/images/illustration.png" alt="Pixelated avatar of Luca" width="216" height="216" />
 		<p>Born and based in Montevideo, Uruguay, but open for gigs all around the globe.</p>
-		<p>
-			From the moment I first laid my fingers on a keyboard and tapped into the digital world,
-			I&apos;ve been on an epic quest to unravel the mysteries of how computers work. But what
-			really set my heart aflutter was the internet&apos;s incredible power to connect the world.
-		</p>
-		<p>
-			I&apos;m passionate about democratizing technology and ensuring that information is easily
-			accessible to all, regardless of their challenges.
-		</p>
-		<p>
-			As I ventured into this field, I developed a keen interest in creating component libraries and
-			mentoring others.
-		</p>
-		<p>
-			So, whether I&apos;m coding or teaching, I&apos;m all about making the world a more accessible
-			place.
-		</p>
+		<About />
 		<ul>
 			<li>
 				<a href="https://www.linkedin.com/in/luca-leiva-gonzalez/">LinkedIn</a>
@@ -60,7 +45,13 @@
 				<li>
 					<article>
 						<h3>{project.title}</h3>
-						<img src={project.image} alt="{project.title} screenshot" width="768" height="484" />
+						<img
+							src={project.image}
+							alt="{project.title} screenshot"
+							width="768"
+							height="484"
+							loading="lazy"
+						/>
 						<p>{project.description}</p>
 						<p>
 							<a href={project.link} rel="external noopener noreferrer">View project</a>

@@ -439,24 +439,16 @@ form {
 
 @media (prefers-reduced-motion: reduce) {
 	.crt-effects,
-	.crt-effects.crt-pulse-active,
-	.crt-effects.crt-pulse-active.crt-pulse-double,
-	.crt-effects.crt-pulse-active.crt-pulse-wobble,
 	.crt-effects.crt-ready .crt-sweep {
 		display: none;
 		animation: none;
 		transition: none;
 	}
 
-	html:focus-within {
-		scroll-behavior: auto;
-	}
-
 	*,
 	*::before,
 	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
+		animation: none !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
@@ -468,24 +460,16 @@ form {
 }
 
 html[data-animations='off'] .crt-effects,
-html[data-animations='off'] .crt-effects.crt-pulse-active,
-html[data-animations='off'] .crt-effects.crt-pulse-active.crt-pulse-double,
-html[data-animations='off'] .crt-effects.crt-pulse-active.crt-pulse-wobble,
 html[data-animations='off'] .crt-effects.crt-ready .crt-sweep {
 	display: none;
 	animation: none;
 	transition: none;
 }
 
-html[data-animations='off']:focus-within {
-	scroll-behavior: auto;
-}
-
 html[data-animations='off'] *,
 html[data-animations='off'] *::before,
 html[data-animations='off'] *::after {
-	animation-duration: 0.01ms !important;
-	animation-iteration-count: 1 !important;
+	animation: none !important;
 	transition-duration: 0.01ms !important;
 	scroll-behavior: auto !important;
 }

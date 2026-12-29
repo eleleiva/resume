@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import About from '#lib/ui/About.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Link from '#lib/ui/Link.svelte';
 	import Project from '#lib/ui/Project.svelte';
@@ -8,18 +9,12 @@
 
 	let main: HTMLElement;
 
-	onMount(() => {
-		const revealableElements = main.querySelectorAll<HTMLElement>('[data-reveal]');
-
-		revealableElements.forEach((element) => {
-			element.setAttribute('data-reveal-init', 'true');
-		});
-
-		return observeReveals(revealableElements, {
+	onMount(() =>
+		observeReveals(main.querySelectorAll<HTMLElement>('[data-reveal]'), {
 			threshold: 0.18,
 			rootMargin: '0px 0px -8% 0px'
-		});
-	});
+		})
+	);
 </script>
 
 <main bind:this={main}>
@@ -39,26 +34,7 @@
 		</section>
 		<section class="about-me-main">
 			<h4 class="about-me-title">About<Icon name="happyFace" /></h4>
-			<div class="about-me-text-container">
-				<p>
-					From the moment I first laid my fingers on a keyboard and tapped into the digital world,
-					I&apos;ve been on an epic quest to unravel the mysteries of how computers work. But what
-					really set my heart aflutter was the internet&apos;s incredible power to connect the
-					world.
-				</p>
-				<p>
-					I&apos;m passionate about democratizing technology and ensuring that information is easily
-					accessible to all, regardless of their challenges.
-				</p>
-				<p>
-					As I ventured into this field, I developed a keen interest in creating component libraries
-					and mentoring others.
-				</p>
-				<p>
-					So, whether I&apos;m coding or teaching, I&apos;m all about making the world a more
-					accessible place.
-				</p>
-			</div>
+			<div class="about-me-text-container"><About /></div>
 		</section>
 	</article>
 
@@ -239,12 +215,6 @@
 		:global([data-reveal][data-reveal-init='true']) {
 			opacity: 1;
 			transform: none;
-			transition: none;
-		}
-
-		:global(.about-me-header[data-visible='true']) .about-me-header-icon,
-		:global(.projects-header-container[data-visible='true']) .projects-header-icon {
-			animation: none;
 		}
 	}
 
@@ -252,14 +222,5 @@
 		opacity: 1;
 		transform: none;
 		transition: none;
-	}
-
-	:global(html[data-animations='off'])
-		:global(.about-me-header[data-visible='true'])
-		.about-me-header-icon,
-	:global(html[data-animations='off'])
-		:global(.projects-header-container[data-visible='true'])
-		.projects-header-icon {
-		animation: none;
 	}
 </style>

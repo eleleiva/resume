@@ -50,13 +50,8 @@
 	let { form }: PageProps = $props();
 	let formRef = $state<HTMLFormElement>();
 
-	const userPrefersReducedMotion = () => {
-		if (typeof window === 'undefined') return false;
-
-		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	};
-
-	const shouldReduceMotion = () => animationsDisabled || userPrefersReducedMotion();
+	const shouldReduceMotion = () =>
+		animationsDisabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const handleGetInTouchButton = () => {
 		formRef?.scrollIntoView?.({
@@ -70,28 +65,17 @@
 		window.scrollTo({ top: 0, behavior: shouldReduceMotion() ? 'auto' : 'smooth' });
 	};
 
-	const applyAnimationPreference = () => {
-		if (typeof document === 'undefined') return;
-
-		if (animationsDisabled) {
-			document.documentElement.dataset.animations = 'off';
-			return;
-		}
-
-		delete document.documentElement.dataset.animations;
-	};
-
-	const setAnimationsDisabled = (value: boolean, persist = true) => {
+	const setAnimationsDisabled = (value: boolean) => {
 		animationsDisabled = value;
-		applyAnimationPreference();
 
-		if (!persist || typeof localStorage === 'undefined') return;
+		if (value) document.documentElement.dataset.animations = 'off';
+		else delete document.documentElement.dataset.animations;
 
-		localStorage.setItem(ANIMATIONS_STORAGE_KEY, value ? 'off' : 'on');
-	};
-
-	const handleAnimationsToggle = () => {
-		setAnimationsDisabled(!animationsDisabled);
+		try {
+			localStorage.setItem(ANIMATIONS_STORAGE_KEY, value ? 'off' : 'on');
+		} catch {
+			// Storage can be denied; keep the preference for this session.
+		}
 	};
 
 	const getNextSoundProfile = (profile: CRTSoundProfile): CRTSoundProfile => {
@@ -149,7 +133,7 @@
 
 	$effect(() => {
 		if (hasMounted) {
-			const reduceMotion = animationsDisabled || userPrefersReducedMotion();
+			const reduceMotion = shouldReduceMotion();
 
 			clearPulseTimers();
 			crtPulseActive = false;
@@ -202,7 +186,7 @@
 	};
 
 	onMount(() => {
-		setAnimationsDisabled(localStorage.getItem(ANIMATIONS_STORAGE_KEY) === 'off', false);
+		animationsDisabled = document.documentElement.dataset.animations === 'off';
 		hasMounted = true;
 
 		requestAnimationFrame(() => {
@@ -289,7 +273,7 @@
 			animationsDisabled ? 'readout-toggle-disabled' : 'readout-toggle-enabled'
 		]}
 		aria-pressed={!animationsDisabled}
-		onclick={handleAnimationsToggle}
+		onclick={() => setAnimationsDisabled(!animationsDisabled)}
 	>
 		<span class="readout-led"></span>
 		{animationsDisabled ? 'Enable animations' : 'Disable animations'}

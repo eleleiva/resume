@@ -12,7 +12,7 @@
 
 <section class="project-container" data-reveal style:--reveal-delay={`${120 + index * 70}ms`}>
 	<div class="project-image-frame">
-		<img src={image} alt="{title} screenshot" />
+		<img src={image} alt="{title} screenshot" width="768" height="484" loading="lazy" />
 	</div>
 	<div class="project-header-container">
 		<div class="project-header-content">
@@ -66,6 +66,7 @@
 	.project-container img {
 		aspect-ratio: calc(4 / 3);
 		display: block;
+		height: auto;
 		transition:
 			transform 220ms steps(3, end),
 			filter 220ms steps(3, end);
@@ -123,25 +124,11 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.project-container,
-		.project-container img,
-		.project-image-frame::after,
-		.project-header-container {
-			transition: none;
-		}
-
 		.project-container:hover,
 		.project-container:focus-within {
 			transform: none;
 			filter: none;
 		}
-	}
-
-	:global(html[data-animations='off']) .project-container,
-	:global(html[data-animations='off']) .project-container img,
-	:global(html[data-animations='off']) .project-image-frame::after,
-	:global(html[data-animations='off']) .project-header-container {
-		transition: none;
 	}
 
 	:global(html[data-animations='off']) .project-container:hover,

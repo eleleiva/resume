@@ -2,8 +2,6 @@
 	import { enhance } from '$app/forms';
 	import type { ActionData } from '../../routes/(web)/$types';
 	import Button from './Button.svelte';
-	import Input from './Input.svelte';
-	import Textarea from './Textarea.svelte';
 
 	let {
 		formRef = $bindable(),
@@ -19,29 +17,46 @@
 		<label for="company">Company</label>
 		<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" value="" />
 	</div>
-	<Input
-		name="from"
-		type="email"
-		error={!!form?.errors?.properties?.from?.errors?.length}
-		required
-		label="From"
-		placeholder="FRODOBAGGINS@GMAIL.COM"
-	/>
-	<Input
-		name="subject"
-		type="text"
-		error={!!form?.errors?.properties?.subject?.errors?.length}
-		required
-		label="Subject"
-		placeholder="GIVE IT A CATCHY TITLE"
-	/>
-	<Textarea
-		name="message"
-		label="Message"
-		error={!!form?.errors?.properties?.message?.errors?.length}
-		placeholder="PUT YOUR THOUGHTS HERE"
-		required
-	/>
+	<label for="from">
+		<span>From <sup class="required">*</sup></span>
+		<input
+			class={{ error: !!form?.errors?.from?.length }}
+			id="from"
+			name="from"
+			type="email"
+			required
+			maxlength="320"
+			autocomplete="email"
+			placeholder="FRODOBAGGINS@GMAIL.COM"
+			value={form?.values?.from ?? ''}
+		/>
+	</label>
+	<label for="subject">
+		<span>Subject <sup class="required">*</sup></span>
+		<input
+			class={{ error: !!form?.errors?.subject?.length }}
+			id="subject"
+			name="subject"
+			type="text"
+			required
+			minlength="2"
+			maxlength="120"
+			placeholder="GIVE IT A CATCHY TITLE"
+			value={form?.values?.subject ?? ''}
+		/>
+	</label>
+	<label for="message">
+		<span>Message <sup class="required">*</sup></span>
+		<textarea
+			class={{ error: !!form?.errors?.message?.length }}
+			id="message"
+			name="message"
+			required
+			minlength="10"
+			maxlength="5000"
+			placeholder="PUT YOUR THOUGHTS HERE"
+			>{form?.values?.message ?? ''}</textarea>
+	</label>
 	<div class="submit-container">
 		<Button type="submit">Send</Button>
 		{#if form?.success}
@@ -59,6 +74,63 @@
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
+	}
+
+	label,
+	input,
+	textarea,
+	input::placeholder,
+	textarea::placeholder {
+		font-family: NeueBit, 'NeueBit Fallback', sans-serif;
+		font-size: 1rem;
+		font-style: normal;
+		font-weight: 700;
+		line-height: normal;
+		letter-spacing: 0.08rem;
+	}
+
+	label {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		text-transform: uppercase;
+	}
+
+	.required {
+		color: hsla(0, 100%, 50%, 1);
+	}
+
+	input,
+	textarea {
+		background-color: transparent;
+		display: flex;
+		padding: 1rem 0.75rem;
+		align-items: center;
+		gap: 0.625rem;
+		align-self: stretch;
+		border: 1px solid currentColor;
+
+		color: currentColor;
+	}
+
+	textarea {
+		line-height: 1rem;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: #b0b0b0;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: 1px solid hsla(110, 92%, 56%, 1);
+		border-color: hsla(110, 92%, 56%, 1);
+	}
+
+	.error {
+		border-color: hsla(0, 100%, 50%, 1);
 	}
 
 	.submit-container {
