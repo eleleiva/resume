@@ -115,7 +115,10 @@
 	}
 
 	textarea {
-		line-height: 1rem;
+		min-height: 8rem;
+		font-size: 1.125rem;
+		line-height: 1.5;
+		resize: vertical;
 	}
 
 	input::placeholder,

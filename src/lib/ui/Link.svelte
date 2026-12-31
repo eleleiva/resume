@@ -2,10 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 
-	let { href, children }: { href: string; children: Snippet } = $props();
+	let { href, children, ariaLabel }: { href: string; children: Snippet; ariaLabel?: string } =
+		$props();
 </script>
 
-<a {href} target="_blank" rel="external noopener noreferrer">
+<a {href} aria-label={ariaLabel} target="_blank" rel="external noopener noreferrer">
 	{@render children()}
 	<Icon class="icon" name="arrow" />
 </a>

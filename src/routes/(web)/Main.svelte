@@ -69,7 +69,7 @@
 
 	.projects-container {
 		display: grid;
-		gap: 4rem 5rem;
+		gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 5rem);
 		grid-template-columns: repeat(3, 1fr);
 		max-width: 100%;
 	}
@@ -79,7 +79,7 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		gap: 5rem;
+		gap: clamp(2.5rem, 5vh, 5rem);
 	}
 
 	.projects-header-container {
@@ -155,7 +155,7 @@
 
 	.about-me-container {
 		display: flex;
-		gap: 6rem;
+		gap: clamp(2.5rem, 6vw, 6rem);
 		justify-content: center;
 		flex-wrap: wrap;
 	}
