@@ -14,10 +14,17 @@
 		<p class="hero-greeting">Hello there<Icon class="hero-greeting-icon" name="cat" /></p>
 		<h1 class="hero-title">
 			My name is Luca,<br />
-			I&apos;m a Full-Stack web <br />
+			I&apos;m a <span class="hero-nowrap">Full-Stack</span> web <br />
 			developer<span class="hero-cursor" aria-hidden="true"></span>
 		</h1>
-		<h2 class="hero-subtitle">Inquisitive, tech-savvy but above all, pragmatic</h2>
+		<h2 class="hero-subtitle">
+			<span aria-hidden="true">&gt;</span> Inquisitive, tech-savvy but above all, pragmatic<span
+				class="hero-subtitle-cursor"
+				aria-hidden="true"
+			>
+				_
+			</span>
+		</h2>
 	</section>
 </header>
 
@@ -25,7 +32,7 @@
 	.jumbotron {
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: clamp(1.25rem, 3vw, 2rem);
 		align-items: center;
 		width: 100%;
 		max-width: 100%;
@@ -74,6 +81,7 @@
 		animation:
 			hero-enter 360ms ease 220ms forwards,
 			phosphor-pulse 3.6s ease-in-out 620ms infinite;
+		color: rgba(170, 255, 155, 0.8);
 	}
 
 	.jumbotron h2 {
@@ -84,6 +92,14 @@
 		opacity: 0;
 		transform: translateY(2px);
 		animation: hero-icon-settle 260ms steps(2, end) 280ms forwards;
+	}
+
+	.hero-nowrap {
+		white-space: nowrap;
+	}
+
+	.hero-subtitle-cursor {
+		animation: cursor-blink 1.25s steps(1, end) infinite;
 	}
 
 	.hero-cursor {
@@ -102,8 +118,8 @@
 	}
 
 	header {
-		gap: 11rem;
-		padding-bottom: 16rem;
+		gap: clamp(4rem, 15vw, 11rem);
+		padding-bottom: var(--section-space);
 	}
 
 	@keyframes cursor-blink {
@@ -163,7 +179,8 @@
 		.hero-title,
 		.hero-subtitle,
 		:global(.hero-greeting-icon),
-		.hero-cursor {
+		.hero-cursor,
+		.hero-subtitle-cursor {
 			animation: none;
 		}
 
@@ -180,7 +197,8 @@
 	:global(html[data-animations='off']) .hero-title,
 	:global(html[data-animations='off']) .hero-subtitle,
 	:global(html[data-animations='off']) :global(.hero-greeting-icon),
-	:global(html[data-animations='off']) .hero-cursor {
+	:global(html[data-animations='off']) .hero-cursor,
+	:global(html[data-animations='off']) .hero-subtitle-cursor {
 		animation: none;
 	}
 

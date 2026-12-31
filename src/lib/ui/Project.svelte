@@ -19,7 +19,7 @@
 			<h4>{title}</h4>
 			<p>{description}</p>
 		</div>
-		<Link href={link}>View project</Link>
+		<Link href={link} ariaLabel={`View project: ${title}`}>View project</Link>
 	</div>
 </section>
 
@@ -31,6 +31,7 @@
 	}
 
 	.project-container {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		height: 100%;
@@ -64,12 +65,24 @@
 	}
 
 	.project-container img {
-		aspect-ratio: calc(4 / 3);
 		display: block;
+		width: 100%;
 		height: auto;
 		transition:
 			transform 220ms steps(3, end),
 			filter 220ms steps(3, end);
+	}
+
+	/* The single project link covers the whole card; the ring shows on the card. */
+	.project-container :global(a)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.project-container:focus-within {
+		outline: 2px solid #68fe65;
+		outline-offset: 4px;
 	}
 
 	.project-header-container h4 {
@@ -87,6 +100,7 @@
 
 	.project-header-container {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		padding: 20px;
 		gap: 16px;

@@ -59,10 +59,12 @@
 			block: 'center',
 			inline: 'start'
 		});
+		formRef?.querySelector<HTMLInputElement>('#from')?.focus({ preventScroll: true });
 	};
 
 	const handleBackToTop = () => {
 		window.scrollTo({ top: 0, behavior: shouldReduceMotion() ? 'auto' : 'smooth' });
+		document.querySelector<HTMLButtonElement>('header button')?.focus({ preventScroll: true });
 	};
 
 	const setAnimationsDisabled = (value: boolean) => {
@@ -309,7 +311,7 @@
 		color: #fff;
 		min-height: 100vh;
 		position: relative;
-		padding: 2rem 5rem;
+		padding: 2rem clamp(1rem, 5vw, 5rem);
 	}
 
 	.screen-content {
@@ -392,7 +394,7 @@
 	}
 
 	.readout-pill-link:focus-visible {
-		outline: 1px solid rgba(170, 255, 155, 0.8);
+		outline: 2px solid rgba(170, 255, 155, 0.8);
 		outline-offset: 2px;
 		color: #aaff9b;
 		border-color: rgba(104, 254, 101, 0.34);
@@ -434,7 +436,8 @@
 	}
 
 	.readout-toggle-button:focus-visible {
-		outline: none;
+		outline: 2px solid rgba(170, 255, 155, 0.9);
+		outline-offset: 2px;
 	}
 
 	.readout-led {
@@ -472,10 +475,19 @@
 		}
 
 		.crt-readout {
-			left: 1.75rem;
-			right: 1.75rem;
-			bottom: 1.75rem;
+			position: static;
+			left: auto;
+			right: auto;
+			bottom: auto;
 			max-width: none;
+			padding: 0 1rem 2rem;
+			justify-content: center;
+		}
+
+		.readout-pill,
+		.readout-toggle-button {
+			min-height: 2.75rem;
+			padding: 0.5rem 0.75rem;
 		}
 
 		.readout-pill {
